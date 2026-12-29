@@ -265,7 +265,7 @@ def --env y [...args] {
 }
 
 def --env yt-vid [url: string] {
-    ^yt-dlp --merge-output-format mkv --embed-thumbnail --embed-metadata -o "%(title)s.%(ext)s" $url
+    ^yt-dlp -S "vcodec:av01" --merge-output-format mkv --embed-thumbnail --embed-metadata -o "%(title)s.%(ext)s" $url
 }
 
 # yt-aud: descargar audio en Opus con metadatos completos
