@@ -6,7 +6,6 @@ local term_fast = "ghostty"
 local term_high = "kitty"
 
 local explorer_fast = "nautilus"
-local explorer_high = "spacedrive"
 
 local browser_fast = "brave"
 local browser_high = "zen-browser"
@@ -19,7 +18,6 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(term_fast))
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(term_high))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(explorer_fast))
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(explorer_high))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser_fast))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser_high))
 

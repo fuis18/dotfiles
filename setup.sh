@@ -8,6 +8,6 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
-sudo bash ./install/core.sh
-sudo bash ./install/system.sh
-sudo bash ./install/update.sh
+sudo bash ./dotfiles/install/core.sh
+sudo bash ./dotfiles/install/system.sh
+sudo bash ./dotfiles/install/update.sh

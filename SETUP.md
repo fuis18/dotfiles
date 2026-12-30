@@ -106,7 +106,6 @@ btrfs subvolume create /mnt/@home
 btrfs subvolume create /mnt/@snapshots
 btrfs subvolume create /mnt/@log
 btrfs subvolume create /mnt/@cache
-btrfs subvolume create /mnt/@tmp
 
 umount /mnt
 ```
@@ -214,8 +213,6 @@ lscpu | less
 #### Genfstab
 
 ```sh
-rm /mnt/etc/fstab
-
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
 

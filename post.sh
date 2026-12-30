@@ -8,6 +8,6 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-sudo zsh ./install/normal.sh
-sudo zsh ./install/personal-1.sh
-sudo zsh ./install/personal-2.sh
+sudo zsh ./dotfiles/install/normal.sh
+sudo zsh ./dotfiles/install/personal-1.sh
+sudo zsh ./dotfiles/install/personal-2.sh
