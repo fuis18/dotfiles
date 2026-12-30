@@ -183,52 +183,6 @@ pacman -S --needed --noconfirm libnotify swaync
 
 echo ""
 echo -e "${BLUE} ================================="
-echo -e "${GREEN} =========== Lenguages ==========="
-echo -e "${BLUE} ================================="
-echo -e "${RESET}"
-
-LOCALES=("de_DE.UTF-8" "en_US.UTF-8" "es_ES.UTF-8" "ja_JP.UTF-8")
-
-for locale in "${LOCALES[@]}"; do
-  sed -i "s/^#\s*${locale} UTF-8/${locale} UTF-8/" /etc/locale.gen
-done
-
-locale-gen
-
-if grep -q '^LANG=' /etc/locale.conf 2>/dev/null; then
-  sed -i 's/^LANG=.*/LANG=en_US.UTF-8/' /etc/locale.conf
-else
-  echo 'LANG=en_US.UTF-8' >/etc/locale.conf
-fi
-
-echo ""
-echo -e "${BLUE} =================================="
-echo -e "${GREEN} ==== Instalando Login Manager ===="
-echo -e "${BLUE} =================================="
-echo -e "${RESET}"
-
-pacman -S --needed --noconfirm cage greetd greetd-regreet
-
-if id greeter &>/dev/null; then
-  echo "✔ El usuario greeter ya existe. Continuando..."
-  usermod -d /var/lib/greetd greeter
-else
-  useradd -r -s /usr/bin/nologin -d /var/lib/greetd -M greeter
-fi
-
-"${DOTFILES}/build/cage/build.sh"
-
-mkdir -p /var/lib/greetd/.config/hypr
-chown -R greeter:greeter /var/lib/greetd
-
-cp -r "${DOTFILES}/etc/greetd/." /etc/greetd/
-
-chmod 644 /etc/greetd/config.toml
-chmod +x /etc/greetd/start-greeter
-systemctl enable greetd
-
-echo ""
-echo -e "${BLUE} ================================="
 echo -e "${GREEN} ============= Fonts ============="
 echo -e "${BLUE} ================================="
 echo -e "${RESET}"
