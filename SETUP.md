@@ -108,6 +108,8 @@ btrfs subvolume create /mnt/@log
 btrfs subvolume create /mnt/@cache
 
 umount /mnt
+
+btrfs subvolume list /mnt
 ```
 
 #### Mount subvolumes
