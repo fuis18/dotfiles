@@ -8,7 +8,7 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-USER_NAME=${SUDO_USER:-$(whoami)}
+USER_NAME=$(logname)
 USER_HOME="/home/${USER_NAME}"
 
 GREEN='\033[0;32m'
@@ -21,15 +21,14 @@ echo -e "${GREEN} ========== Programaing =========="
 echo -e "${BLUE} ================================="
 echo -e "${RESET}"
 
-pacman -S --noconfirm deno go bacon
-# pacman -S --noconfirm github-cli
-sudo -u "$USER_NAME" bash -c 'paru -S jujutsu lazyjj'
+pacman -S --noconfirm bacon
+sudo -u "${USER_NAME}" bash -c 'paru -S jujutsu lazyjj'
 pacman -S --noconfirm lazygit
 pacman -S --noconfirm hurl
-sudo -u "$USER_NAME" bash -c 'paru -S xh'
+sudo -u "${USER_NAME}" bash -c 'paru -S xh'
 
 pacman -S podman podman-compose
-# sudo -u "$USER_NAME" bash -c 'paru -S oxker-bin lazydocker'
+# sudo -u "${USER_NAME}" bash -c 'paru -S oxker-bin lazydocker'
 
 # editors
 pacman -S --noconfirm zed
@@ -42,12 +41,12 @@ echo -e "${RESET}"
 
 # Diary
 pacman -S epiphany
-sudo -u "$USER_NAME" bash -c 'paru -S helium-browser-bin'
-sudo -u "$USER_NAME" bash -c 'paru -S zen-browser-bin'
-sudo -u "$USER_NAME" bash -c 'paru -S brave-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S helium-browser-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S zen-browser-bin'
+# sudo -u "${USER_NAME}" bash -c 'paru -S brave-bin'
 
 # Privacity
-sudo -u "$USER_NAME" bash -c 'paru -S mullvad-browser-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S mullvad-browser-bin'
 pacman -S --noconfirm torbrowser-launcher
 
 echo ""
@@ -76,8 +75,8 @@ pacman -S --noconfirm android-tools scrcpy
 
 # games
 # pacman -S lutris
-# sudo -u "$USER_NAME" bash -c 'paru -S pcsx2-latest-bin'
-# sudo -u "$USER_NAME" bash -c 'paru -S rpcs3-bin'
+# sudo -u "${USER_NAME}" bash -c 'paru -S pcsx2-latest-bin'
+# sudo -u "${USER_NAME}" bash -c 'paru -S rpcs3-bin'
 
 echo ""
 echo -e "${BLUE} =================================="
