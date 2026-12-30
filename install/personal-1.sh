@@ -30,21 +30,18 @@ echo -e "${BLUE} =================================="
 echo -e "${RESET}"
 
 # browser
-sudo -u "$USER_NAME" bash -c 'paru -S google-chrome'
+sudo -u "${USER_NAME}" bash -c 'paru -S google-chrome'
 
 # notas
-sudo -u "$USER_NAME" bash -c 'paru -S obsidian-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S obsidian-bin'
 
 # ofimatica
-sudo -u "$USER_NAME" bash -c 'paru -S onlyoffice-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S onlyoffice-bin'
 pacman -S --noconfirm libreoffice-fresh
-
-# calculadora
-pacman -S qalculate-gtk
 
 # conexions
 # pacman -S --noconfirm kdeconnect
-sudo -u "$USER_NAME" bash -c 'paru -S localsend-bin'
+sudo -u "${USER_NAME}" bash -c 'paru -S localsend-bin'
 pacman -S --noconfirm syncthing
 pacman -S --noconfirm rclone
 
@@ -56,7 +53,7 @@ if systemctl --user status >/dev/null 2>&1; then
 fi
 
 # Redes
-sudo -u "$USER_NAME" bash -c 'paru -S zoom'
+sudo -u "${USER_NAME}" bash -c 'paru -S zoom'
 pacman -S --noconfirm discord
 
 # Edition
@@ -64,7 +61,7 @@ pacman -S --noconfirm kdenlive
 pacman -S --noconfirm inkscape
 pacman -S --noconfirm obs-studio
 
-sudo usermod -aG video $USER_NAME
+sudo usermod -aG video ${USER_NAME}
 
 echo ""
 echo -e "${BLUE} =================================="

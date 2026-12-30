@@ -288,7 +288,8 @@ echo -e "${RESET}"
 
 # file explorer
 pacman -S nautilus
-
+# calculator
+pacman -S qalculate-gtk
 # copy history
 pacman -S --noconfirm cliphist
 # texteditor
