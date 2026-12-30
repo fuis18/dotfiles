@@ -55,28 +55,23 @@ The goal of these dotfiles is maximum performance and greatest customization.
 
 ## Install
 
-### Enable to the network
+### Enable & Connect to the network
 
 ```sh
 ip addr
+
+sudo ip link set wlan0 up
 sudo ip link set enp0s3 up
-```
 
-### Connect to the network
-
-```sh
 sudo systemctl enable --now iwd
 iwctl station wlan0 connect "SSID"
 
-sudo pacman -S dhcpcd
-sudo dhcpcd enp0s3
+sudo dhcpcd
 ```
 
 ### Clone and run
 
 ```sh
-sudo pacman -S git
-
 git clone https://github.com/fuis18/dotfiles.git
 
 sudo cp -r dotfiles/etc/. /etc/
@@ -136,4 +131,3 @@ tail -f /var/log/greetd-greeter.log   # e.g. "Modo forzado 1920x1080@60 aplicado
 - Ironbar to AGS
 - Arch to Boruin (s6 & 66)
 - config niri
-
