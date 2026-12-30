@@ -288,7 +288,6 @@ echo -e "${RESET}"
 
 # file explorer
 pacman -S nautilus
-# sudo -u "${USER_NAME}" bash -c 'paru -S spacedrive-clean'
 
 # copy history
 pacman -S --noconfirm cliphist
@@ -307,7 +306,7 @@ sudo -u "$USER_NAME" bash -c 'paru -S --needed satty drawing'
 # tools media
 pacman -S --noconfirm --needed handbrake
 # other
-sudo pacman -S gnome-clocks
+pacman -S --noconfirm --needed gnome-clocks
 
 echo ""
 echo -e "${BLUE} ================================="
@@ -349,8 +348,6 @@ pacman -S --noconfirm \
   playerctl \
   mpd-mpris \
   mpv-mpris
-
-# sudo -u "$USER_NAME" bash -c 'paru -S musikcube-bin'
 
 sudo -u "$USER_NAME" bash -c 'systemctl --user enable mpd mpd-mpris'
 
