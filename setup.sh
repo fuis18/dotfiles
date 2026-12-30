@@ -8,6 +8,10 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
-sudo bash ./dotfiles/install/core.sh
-sudo bash ./dotfiles/install/system.sh
-sudo bash ./dotfiles/install/update.sh
+USER_NAME=$(logname)
+USER_HOME="/home/${USER_NAME}"
+DOTFILES="${USER_HOME}/dotfiles"
+
+bash "${DOTFILES}/install/core.sh"
+bash "${DOTFILES}/install/system.sh"
+bash "${DOTFILES}/install/update.sh"
