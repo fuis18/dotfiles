@@ -21,7 +21,7 @@ echo -e "${GREEN} ====== Updating the System ======="
 echo -e "${BLUE} =================================="
 echo -e "${RESET}"
 
-pacman -Syu
+pacman -Syu --noconfirm --needed
 
 echo ""
 echo -e "${BLUE} =================================="
@@ -37,29 +37,25 @@ sudo -u "${USER_NAME}" bash -c 'paru -S obsidian-bin'
 
 # ofimatica
 sudo -u "${USER_NAME}" bash -c 'paru -S onlyoffice-bin'
-pacman -S --noconfirm libreoffice-fresh
+pacman -S --needed --noconfirm libreoffice-fresh
 
 # conexions
 # pacman -S --noconfirm kdeconnect
 sudo -u "${USER_NAME}" bash -c 'paru -S localsend-bin'
-pacman -S --noconfirm syncthing
-pacman -S --noconfirm rclone
+pacman -S --needed --noconfirm syncthing
+pacman -S --needed --noconfirm rclone
 
 # pdf lector
-pacman -S --noconfirm evince
-
-if systemctl --user status >/dev/null 2>&1; then
-  systemctl --user enable syncthing.service
-fi
+pacman -S --needed --noconfirm evince
 
 # Redes
 sudo -u "${USER_NAME}" bash -c 'paru -S zoom'
-pacman -S --noconfirm discord
+pacman -S --needed --noconfirm discord
 
 # Edition
-pacman -S --noconfirm kdenlive
-pacman -S --noconfirm inkscape
-pacman -S --noconfirm obs-studio
+pacman -S --needed --noconfirm kdenlive
+pacman -S --needed --noconfirm inkscape
+pacman -S --needed --noconfirm obs-studio
 
 sudo usermod -aG video ${USER_NAME}
 
@@ -69,8 +65,8 @@ echo -e "${GREEN} ============ Keyboard ==========="
 echo -e "${BLUE} =================================="
 echo -e "${RESET}"
 
-pacman -S --noconfirm fcitx5 fcitx5-mozc fcitx5-configtool
-pacman -S --noconfirm fcitx5-gtk fcitx5-qt
+pacman -S --needed --noconfirm fcitx5 fcitx5-mozc fcitx5-configtool
+pacman -S --needed --noconfirm fcitx5-gtk fcitx5-qt
 
 echo ""
 echo -e "${BLUE} =================================="

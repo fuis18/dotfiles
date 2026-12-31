@@ -33,7 +33,7 @@ pacman -S --needed --noconfirm base-devel \
   xdg-desktop-portal \
   xdg-desktop-portal-gtk
 
-pacman -S --noconfirm rustup
+pacman -S --needed --noconfirm rustup
 
 sudo -u "${USER_NAME}" bash -c 'rustup default stable'
 sudo -u "${USER_NAME}" bash -c 'rustup target list --installed'
@@ -51,7 +51,7 @@ if [[ -d "$PARU_DIR" ]]; then
 else
   git clone https://aur.archlinux.org/paru.git "$PARU_DIR"
   chown -R "${USER_NAME}:${USER_NAME}" "$PARU_DIR"
-  sudo -u "${USER_NAME}" bash -c "cd '$PARU_DIR' && makepkg -si --noconfirm"
+  sudo -u "${USER_NAME}" bash -c "cd '$PARU_DIR' && export PATH=\$HOME/.cargo/bin:\$PATH && makepkg -si --noconfirm"
 fi
 
 echo ""
@@ -112,16 +112,13 @@ echo -e "${GREEN} ===== Network Configuration ====="
 echo -e "${BLUE} ================================="
 echo -e "${RESET}"
 
-pacman -S --needed --noconfirm bluez bluez-utils dbus-broker
-
-systemctl enable bluetooth
-systemctl start bluetooth
+pacman -S --needed --noconfirm bluez bluez-utils dbus-broker dbus-broker-units
 
 pacman -S --needed --noconfirm impala bluetui
+systemctl enable bluetooth
 
 # Segurity
 pacman -S --needed --noconfirm ufw
-# PowerDNS
 
 echo ""
 echo -e "${BLUE} ================================="
@@ -132,7 +129,7 @@ echo -e "${RESET}"
 pacman -S --needed --noconfirm kitty ghostty starship zsh nushell \
   zsh-autocomplete zsh-autosuggestions zsh-syntax-highlighting
 
-sudo -u "$USER_NAME" bash -c 'paru -S carapace-bin'
+sudo -u "$USER_NAME" bash -c 'paru -S --needed carapace-bin'
 
 echo ""
 echo -e "${BLUE} ================================"
@@ -158,14 +155,11 @@ echo "-> Cambiando shell a zsh..."
 usermod --shell "$ZSH_PATH" root
 usermod --shell "$ZSH_PATH" "$USER_NAME"
 
-echo "%wheel ALL=(ALL) ALL" >/etc/sudoers.d/wheel
-chmod 440 /etc/sudoers.d/wheel
-
 # Node
 sudo -u "$USER_NAME" bash -c 'paru -S --needed fnm-bin'
 sudo -u "$USER_NAME" bash -c 'export PATH="$HOME/.local/share/fnm:$PATH"; fnm install --latest'
-# Deno
-pacman -S --noconfirm deno
+# Deno & go
+pacman -S --needed --noconfirm deno go
 
 echo ""
 echo -e "${BLUE} ================================="
@@ -222,7 +216,7 @@ sudo -u "${USER_NAME}" bash -c 'paru -S --needed anyrun'
 # logout
 sudo -u "${USER_NAME}" bash -c 'paru -S --needed wlogout'
 # monitores
-pacman -S --noconfirm wdisplays
+pacman -S --needed --noconfirm wdisplays
 
 echo ""
 echo -e "${BLUE} ================================="
@@ -241,22 +235,22 @@ echo -e "${BLUE} =============================="
 echo -e "${RESET}"
 
 # file explorer
-pacman -S nautilus
+pacman -S --noconfirm --needed nautilus
 # calculator
-pacman -S qalculate-gtk
+pacman -S --noconfirm --needed qalculate-gtk
 # copy history
-pacman -S --noconfirm cliphist
+pacman -S --needed --noconfirm cliphist
 # texteditor
-pacman -S --noconfirm snapshot gnome-text-editor aspell-es aspell-en nuspell
+pacman -S --needed --noconfirm snapshot gnome-text-editor aspell-es aspell-en nuspell
 # wallpaper
-pacman -S --noconfirm awww
+pacman -S --needed --noconfirm awww
 sudo -u "$USER_NAME" bash -c 'paru -S --needed wallust'
 # screenshot
-pacman -S --noconfirm hyprpicker
-pacman -S --noconfirm grim slurp swappy
+pacman -S --needed --noconfirm hyprpicker
+pacman -S --needed --noconfirm grim slurp swappy
 sudo -u "${USER_NAME}" bash -c 'paru -S --needed grimblast-git'
 # images
-pacman -S eog
+pacman -S --noconfirm --needed eog
 sudo -u "$USER_NAME" bash -c 'paru -S --needed satty drawing'
 # tools media
 pacman -S --noconfirm --needed handbrake
@@ -270,7 +264,7 @@ echo -e "${BLUE} ================================="
 echo -e "${RESET}"
 
 # 1. PipeWire
-pacman -S pipewire \
+pacman -S --noconfirm --needed pipewire \
   pipewire-pulse \
   pipewire-alsa \
   pipewire-jack \
@@ -279,7 +273,7 @@ pacman -S pipewire \
   pulsemixer
 
 # 2. Codecs
-pacman -S --noconfirm \
+pacman -S --needed --noconfirm \
   ffmpeg \
   ffmpegthumbs \
   ffmpegthumbnailer \
@@ -293,7 +287,7 @@ pacman -S --noconfirm \
   mediainfo
 
 # 3. Media player & Control
-pacman -S --noconfirm \
+pacman -S --needed --noconfirm \
   mpd \
   mpv \
   cava \
@@ -304,15 +298,13 @@ pacman -S --noconfirm \
   mpd-mpris \
   mpv-mpris
 
-sudo -u "$USER_NAME" bash -c 'systemctl --user enable mpd mpd-mpris'
-
 echo ""
 echo -e "${BLUE} =================================="
 echo -e "${GREEN} ========== Theme System =========="
 echo -e "${BLUE} =================================="
 echo -e "${RESET}"
 
-pacman -S --noconfirm papirus-icon-theme
+pacman -S --needed --noconfirm papirus-icon-theme
 sudo -u "${USER_NAME}" bash -c 'paru -S --needed papirus-folders-catppuccin-git catppuccin-gtk-theme-mocha'
 
 echo ""
@@ -330,7 +322,7 @@ echo -e "        /   _.'   '._   \\"
 echo -e "       /_.-'         '-._\\"
 echo -e "${RESET}"
 
-pacman -S --noconfirm fastfetch
+pacman -S --needed --noconfirm fastfetch
 sudo -u "$USER_NAME" bash -c 'paru -S --needed cbonsai'
 sudo -u "$USER_NAME" bash -c 'paru -S --needed cmatrix-git'
 

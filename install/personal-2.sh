@@ -21,17 +21,16 @@ echo -e "${GREEN} ========== Programaing =========="
 echo -e "${BLUE} ================================="
 echo -e "${RESET}"
 
-pacman -S --noconfirm bacon
+pacman -S --needed --noconfirm bacon
 sudo -u "${USER_NAME}" bash -c 'paru -S jujutsu lazyjj'
-pacman -S --noconfirm lazygit
-pacman -S --noconfirm hurl
+pacman -S --needed --noconfirm lazygit
+pacman -S --needed --noconfirm hurl
 sudo -u "${USER_NAME}" bash -c 'paru -S xh'
 
-pacman -S podman podman-compose
-# sudo -u "${USER_NAME}" bash -c 'paru -S oxker-bin lazydocker'
+pacman -S --noconfirm --needed podman podman-compose
 
 # editors
-pacman -S --noconfirm zed
+pacman -S --needed --noconfirm zed
 
 echo ""
 echo -e "${BLUE} ================================"
@@ -40,14 +39,14 @@ echo -e "${BLUE} ================================"
 echo -e "${RESET}"
 
 # Diary
-pacman -S epiphany
+pacman -S --noconfirm --needed epiphany
 sudo -u "${USER_NAME}" bash -c 'paru -S helium-browser-bin'
 sudo -u "${USER_NAME}" bash -c 'paru -S zen-browser-bin'
 # sudo -u "${USER_NAME}" bash -c 'paru -S brave-bin'
 
 # Privacity
 sudo -u "${USER_NAME}" bash -c 'paru -S mullvad-browser-bin'
-pacman -S --noconfirm torbrowser-launcher
+pacman -S --needed --noconfirm torbrowser-launcher
 
 echo ""
 echo -e "${BLUE} ================================"
@@ -55,7 +54,7 @@ echo -e "${GREEN} ========== Pentesting =========="
 echo -e "${BLUE} ================================"
 echo -e "${RESET}"
 
-pacman -S --noconfirm nmap
+pacman -S --needed --noconfirm nmap
 
 echo ""
 echo -e "${BLUE} =================================="
@@ -63,13 +62,13 @@ echo -e "${GREEN} ============= APPS ============="
 echo -e "${BLUE} =================================="
 echo -e "${RESET}"
 
-pacman -S --noconfirm musescore
+pacman -S --needed --noconfirm musescore
 
-pacman -S --noconfirm kseexpr
-pacman -S --noconfirm blender gimp krita
+pacman -S --needed --noconfirm kseexpr
+pacman -S --needed --noconfirm blender gimp krita
 
 # android tool
-pacman -S --noconfirm android-tools scrcpy
+pacman -S --needed --noconfirm android-tools scrcpy
 
 # pacman -S --noconfirm texlive-basic texlive-latex pandoc-cli
 
