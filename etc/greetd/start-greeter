@@ -1,26 +1,19 @@
 #!/bin/sh
-# Greeter session: patched cage (forces 1920x1080@60) + regreet.
+# Greeter session: cage + regreet.
 #
-# NOTE: greetd runs its `command` like this:
-#   [ -f /etc/profile ] && . /etc/profile; [ -f $HOME/.profile ] && . $HOME/.profile; exec <command>
-# Because of that leading "exec", a "VAR=x cmd" prefix in config.toml would be
-# taken as the binary to run and the greeter would die instantly with:
-#   /bin/sh: line 1: /var/lib/greetd/VAR=x: No such file or directory
-# so every variable must be set in this script, never in config.toml.
+# greetd execs `command` directly, so env vars can NOT go in config.toml
+# (a "VAR=x" prefix would be taken as the binary) — set them here.
+# HOME/XDG_CONFIG_HOME come from greetd/PAM (home must be /var/lib/greetd).
 #
-# HOME/XDG_CONFIG_HOME are deliberately NOT set here: greetd/PAM provides them
-# and the greeter's home in passwd is /var/lib/greetd (the settings portal
-# resolves its config from it; a home of "/" is what made the cursor 42.7 px).
-#
-# CAGE_FORCE_MODE forces a custom mode instead of the panel's EDID preferred
-# (1366x768@60), which rendered the greeter ~41% larger than the Hyprland
-# session. Values: WxH@Hz (e.g. 1920x1080@60) or "off" (use the preferred mode).
-#
-# Changing this script requires: sudo systemctl restart greetd
-# (greetd reads its config only at startup; with vt = 1 a restart steals VT1
-#  from a running session, so rebooting is the cleaner way).
+# Uses /usr/local/bin/cage (patched, forces CAGE_FORCE_MODE=1920x1080@60;
+# values: WxH@Hz or "off") if present, else stock /usr/bin/cage.
+#   Enable:  sudo sh build/cage/build.sh
+#   Disable: sudo rm /usr/local/bin/cage
+# Restart greetd after any change (a restart steals VT1, so prefer rebooting).
 
-# export CAGE_FORCE_MODE=1920x1080@60
-# exec dbus-run-session /usr/local/bin/cage -- /usr/bin/regreet >> /var/log/greetd-greeter.log 2>&1
+if [ -x /usr/local/bin/cage ]; then
+  export CAGE_FORCE_MODE="${CAGE_FORCE_MODE:-1920x1080@60}"
+  exec dbus-run-session /usr/local/bin/cage -- /usr/bin/regreet >>/var/log/greetd/greeter.log 2>&1
+fi
 
-exec dbus-run-session /usr/bin/cage -- /usr/bin/regreet >> /var/log/greetd/greeter.log 2>&1
+exec dbus-run-session /usr/bin/cage -- /usr/bin/regreet >>/var/log/greetd/greeter.log 2>&1

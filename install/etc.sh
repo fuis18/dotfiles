@@ -24,6 +24,9 @@ echo -e "${RESET}"
 
 pacman -S --needed --noconfirm cage greetd greetd-regreet
 
+# Stock cage only; the optional patched fix (build/cage/build.sh)
+# is enabled per-machine, never by default.
+
 if id greeter &>/dev/null; then
   echo "✔ El usuario greeter ya existe. Continuando..."
   usermod -d /var/lib/greetd greeter

@@ -19,5 +19,8 @@ meson setup "$src/build" "$src" -Dbuildtype=release -Dwerror=false
 ninja -C "$src/build"
 install -m755 "$src/build/cage" /usr/local/bin/cage
 
-echo "Instalado: $(/usr/local/bin/cage -v 2>&1 | head -1)"
-echo "Recordatorio: el greeter debe usar /usr/local/bin/cage en /etc/greetd/config.toml"
+echo "Installed: $(/usr/local/bin/cage -v 2>&1 | head -1)"
+echo "The fix will be enabled the next time the greeter starts"
+echo "(start-greeter auto-detects /usr/local/bin/cage; if greetd is already"
+echo " running: sudo systemctl restart greetd)."
+echo "To disable it: sudo rm /usr/local/bin/cage"
