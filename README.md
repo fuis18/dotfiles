@@ -74,11 +74,6 @@ sudo dhcpcd
 ```sh
 git clone https://github.com/fuis18/dotfiles.git
 
-sudo cp -r dotfiles/etc/. /etc/
-sudo chmod +x /etc/greetd/start-greeter
-
-sudo mkdir -p /var/log/greetd
-sudo chown -R greeter:greeter /var/log/greetd
 ```
 
 Edit /etc/knot-resolver/config.yaml for your dns
@@ -92,20 +87,38 @@ sudo zsh dotfiles/post.sh
 
 ## Greeter (greetd + regreet + cage)
 
-The greeter runs inside a **patched cage** installed to `/usr/local/bin/cage`
-(pacman's cage in `/usr/bin/cage` stays untouched, so package updates never break it).
+By default the greeter runs inside **pacman's stock cage** (`/usr/bin/cage`) —
+nothing extra is compiled during install. An **optional patched cage** lives in
+`/usr/local/bin/cage` (pacman's cage stays untouched, so package updates never break it).
 
-| Piece                              | Role                                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------- |
-| `etc/greetd/config.toml`           | greetd config: just runs the wrapper below                                         |
-| `etc/greetd/start-greeter`         | dbus session + cage + regreet, sets `CAGE_FORCE_MODE`, logs                        |
-| `build/cage/build.sh`              | downloads cage 0.3.1, applies the patch, builds, installs to `/usr/local/bin/cage` |
-| `build/cage/force-1920x1080.patch` | makes cage honour `CAGE_FORCE_MODE=WxH@Hz` (or `off`)                              |
+| Piece                              | Role                                                                                                     |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `etc/greetd/config.toml`           | greetd config: just runs the wrapper below                                                               |
+| `etc/greetd/start-greeter`         | dbus session + cage + regreet, auto-detects `/usr/local/bin/cage`, sets `CAGE_FORCE_MODE`, logs          |
+| `build/cage/build.sh`              | optional enable step: downloads cage 0.3.1, applies the patch, builds, installs to `/usr/local/bin/cage` |
+| `build/cage/force-1920x1080.patch` | makes cage honour `CAGE_FORCE_MODE=WxH@Hz` (or `off`)                                                    |
 
-**Why the patch**: the eDP panel's EDID preferred mode is `1366x768@60`, and cage
+### Optional: patched cage fix
+
+**When you need it**: panels whose EDID preferred mode doesn't match the Hyprland
+session resolution. On the eDP panel the preferred mode is `1366x768@60`, and cage
 upstream always picks the preferred mode — so the greeter rendered at 1366x768 while
 Hyprland runs at `1920x1080`, making the whole greeter UI look ~41% larger. The patch
 forces a custom mode that i915 scales to the panel, the same path Hyprland uses.
+Laptops whose panel already prefers the right mode don't need this.
+
+**Enable / disable** (one command each, no file editing):
+
+```sh
+sudo sh build/cage/build.sh    # enable: builds and installs /usr/local/bin/cage
+sudo rm /usr/local/bin/cage    # disable: fall back to stock cage
+sudo systemctl restart greetd  # apply (see note below)
+```
+
+`start-greeter` auto-detects `/usr/local/bin/cage`: if present it runs the patched
+cage with `CAGE_FORCE_MODE=1920x1080@60`, otherwise it runs stock `/usr/bin/cage`.
+To use a different mode, edit the default in `etc/greetd/start-greeter` (values:
+`WxH@Hz` or `off`). Building needs the usual toolchain (meson, ninja, wlroots headers).
 
 **Cursor size**: the greeter uses `cursor-size=42` because GTK4 draws the cursor at
 `1024 / cursor_theme_size` px (42 → ≈24 px, matching the desktop). That value is read
@@ -123,7 +136,8 @@ session — cleaner to just reboot.
 **Verify**:
 
 ```sh
-tail -f /var/log/greetd-greeter.log   # e.g. "Modo forzado 1920x1080@60 aplicado en eDP-1"
+tail -f /var/log/greetd/greeter.log   # with the fix: "Modo forzado 1920x1080@60 aplicado en eDP-1"
+                                      # without it: no such line (stock cage, preferred mode)
 ```
 
 ## TODO
