@@ -1,4 +1,4 @@
-# Exmple config 
+workers: auto
 
 network:
   listen:
@@ -6,15 +6,9 @@ network:
         - 127.0.0.1
         - "::1"
 
-forward:
-  - subtree: .
-    servers:
-      - address: []
-        transport: tls
-        hostname: TU_CONFIG_ID.dns.DOMAINDNS.com
-    options:
-      dnssec: false
-
 cache:
   storage: /var/cache/knot-resolver
   size-max: 100M
+
+logging:
+  level: info
