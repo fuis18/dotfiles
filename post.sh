@@ -12,6 +12,9 @@ USER_NAME=$(logname)
 USER_HOME="/home/${USER_NAME}"
 DOTFILES="${USER_HOME}/dotfiles"
 
-zsh "${DOTFILES}/install/normal.sh"
+USER_ID=$(id -u "${USER_NAME}")
+
+sudo -u "${USER_NAME}" env HOME="${USER_HOME}" XDG_RUNTIME_DIR="/run/user/${USER_ID}" \
+  zsh "${DOTFILES}/install/normal.sh"
 zsh "${DOTFILES}/install/personal-1.sh"
 zsh "${DOTFILES}/install/personal-2.sh"

@@ -55,15 +55,6 @@ else
 fi
 
 echo ""
-echo -e "${BLUE} ================================="
-echo -e "${GREEN} ===== Configuration Mirrors ====="
-echo -e "${BLUE} ================================="
-echo -e "${RESET}"
-
-sudo -u "${USER_NAME}" bash -c 'paru -S rate-mirrors-bin'
-sudo -u "${USER_NAME}" bash -c 'rate-mirrors arch | sudo tee /etc/pacman.d/mirrorlist'
-
-echo ""
 echo -e "${BLUE} =================================="
 echo -e "${GREEN} ========= Hyprland Shell ========="
 echo -e "${BLUE} =================================="
