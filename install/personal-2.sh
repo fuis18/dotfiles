@@ -27,10 +27,9 @@ pacman -S --needed --noconfirm lazygit
 pacman -S --needed --noconfirm hurl
 sudo -u "${USER_NAME}" bash -c 'paru -S xh'
 
-pacman -S --noconfirm --needed podman podman-compose
+pacman -S --noconfirm --needed crun podman podman-compose
 
-# editors
-pacman -S --needed --noconfirm zed
+#pacman -S --needed --noconfirm zed
 
 echo ""
 echo -e "${BLUE} ================================"
