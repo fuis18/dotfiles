@@ -408,7 +408,7 @@ nvim /etc/hosts
 ::1        localhost
 127.0.0.1  hacker.localhost hacker
 
-systemctl enable iwd knot-resolver
+systemctl enable iwd knot-resolver dhcpcd
 
 ln -sf /usr/share/zoneinfo/America/Lima /etc/localtime
 hwclock --systohc
