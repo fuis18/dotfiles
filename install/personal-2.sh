@@ -29,7 +29,7 @@ sudo -u "${USER_NAME}" bash -c 'paru -S xh'
 
 pacman -S --noconfirm --needed crun podman podman-compose
 
-#pacman -S --needed --noconfirm zed
+# sudo -u "${USER_NAME}" bash -c 'paru -S zed-bin'
 
 echo ""
 echo -e "${BLUE} ================================"
